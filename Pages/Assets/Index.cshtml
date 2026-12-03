@@ -1,0 +1,36 @@
+﻿@page
+@model InspectionLog.Pages.Assets.IndexModel
+@{ ViewData["Title"] = "Assets"; }
+
+<h1>Assets</h1>
+
+<form method="get" class="d-flex gap-2 mb-3">
+    <input asp-for="Search" placeholder="Search by name" class="form-control" />
+    <select asp-for="AssetType" class="form-select">
+        <option value="">All types</option>
+        <option>Bridge</option>
+        <option>Pump</option>
+        <option>Substation</option>
+    </select>
+    <button type="submit" class="btn btn-secondary">Filter</button>
+</form>
+
+<a asp-page="Create" class="btn btn-primary mb-3">Add asset</a>
+
+<table class="table">
+    <thead>
+    <tr><th>Name</th><th>Type</th><th>Last inspected</th><th>Status</th><th></th></tr>
+    </thead>
+    <tbody>
+    @foreach (var a in Model.Assets)
+    {
+        <tr>
+            <td>@a.Name</td>
+            <td>@a.Type</td>
+            <td>@a.LastInspected.ToShortDateString()</td>
+            <td>@(a.Status ?? "Not summarized")</td>
+            <td><a asp-page="Details" asp-route-id="@a.Id">Open</a></td>
+        </tr>
+    }
+    </tbody>
+</table>

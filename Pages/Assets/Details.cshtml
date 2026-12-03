@@ -1,0 +1,28 @@
+﻿@page "{id:int}"
+@model InspectionLog.Pages.Assets.DetailsModel
+@{ ViewData["Title"] = Model.Asset.Name; }
+<h1>@Model.Asset.Name</h1>
+<p>
+    @Model.Asset.Type, @Model.Asset.Location.
+    Last inspected @Model.Asset.LastInspected.ToShortDateString().
+</p>
+<h4>Inspection notes</h4>
+<p>@Model.Asset.Notes</p>
+<h4>AI summary</h4>
+@if (Model.Asset.Summary is not null)
+{
+    <p><strong>@Model.Asset.Status</strong> @Model.Asset.Summary</p>
+    <p class="text-muted">Generated @Model.Asset.SummarizedAt UTC</p>
+}
+else
+{
+    <p class="text-muted">Not summarized yet.</p>
+}
+@if (Model.ErrorMessage is not null)
+{
+    <div class="alert alert-warning">@Model.ErrorMessage</div>
+}
+<form method="post" asp-page-handler="Summarize" asp-route-id="@Model.Asset.Id">
+    <button type="submit" class="btn btn-primary">Summarize</button>
+</form>
+<a asp-page="Index">Back to list</a>
